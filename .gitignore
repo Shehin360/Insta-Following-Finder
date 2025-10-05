@@ -30,6 +30,8 @@ instagram_export/
 instagram-*/
 *_export/
 test_data/
+connections/
+followers_and_following/
 
 # macOS
 .DS_Store

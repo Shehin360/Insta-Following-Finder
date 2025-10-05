@@ -47,22 +47,26 @@ python3 ig_not_following_back.py ./export --print-limit 50
 ### Step 3: View Results
 
 The script will:
+
 1. Print a summary and list to your terminal
 2. Save detailed results to `not_following_back.csv`
 
 ## 📖 Usage Examples
 
 ### Basic Analysis
+
 ```bash
 python3 ig_not_following_back.py ~/Downloads/instagram-export-2025-10-05
 ```
 
 ### Custom Output Location
+
 ```bash
 python3 ig_not_following_back.py ~/Documents/instagram_data --out ~/Desktop/results.csv
 ```
 
 ### Limited Console Output
+
 ```bash
 # Only show first 25 accounts in terminal, but CSV contains all
 python3 ig_not_following_back.py ./export --print-limit 25
@@ -71,6 +75,7 @@ python3 ig_not_following_back.py ./export --print-limit 25
 ## 📊 Output Format
 
 ### Terminal Output
+
 ```
 ======================================================================
 📊 INSTAGRAM FOLLOW-BACK ANALYSIS
@@ -96,13 +101,14 @@ ACCOUNTS NOT FOLLOWING YOU BACK
 ```
 
 ### CSV Output
+
 The `not_following_back.csv` file contains:
 
-| username | profile_url | followed_at |
-|----------|-------------|-------------|
+| username        | profile_url                                | followed_at          |
+| --------------- | ------------------------------------------ | -------------------- |
 | oldclassmate123 | https://www.instagram.com/oldclassmate123/ | 2019-03-15T14:23:45Z |
-| brand_account | https://www.instagram.com/brand_account/ | 2019-07-22T09:12:30Z |
-| celebrity_name | https://www.instagram.com/celebrity_name/ | 2020-01-10T18:45:12Z |
+| brand_account   | https://www.instagram.com/brand_account/   | 2019-07-22T09:12:30Z |
+| celebrity_name  | https://www.instagram.com/celebrity_name/  | 2020-01-10T18:45:12Z |
 
 **Note**: Accounts with missing timestamps appear at the bottom of the list with an empty `followed_at` field.
 
@@ -150,7 +156,8 @@ After running the script, verify:
 
 ### "No followers or following JSON files found!"
 
-**Solution**: 
+**Solution**:
+
 - Ensure you extracted the downloaded ZIP file
 - Make sure you selected "JSON" format (not HTML) when requesting the download
 - Look for `connections/followers_and_following/` folder in your export
@@ -158,7 +165,8 @@ After running the script, verify:
 
 ### "Failed to parse JSON"
 
-**Solution**: 
+**Solution**:
+
 - The script will skip corrupted files and continue
 - If all files fail, try re-downloading your Instagram data
 - Check that you fully extracted the ZIP (not just viewing inside)
@@ -166,6 +174,7 @@ After running the script, verify:
 ### Python Version Error
 
 **Solution**:
+
 ```bash
 # Check your Python version
 python3 --version
@@ -179,6 +188,7 @@ python3.11 ig_not_following_back.py /path/to/export
 ### Permission Denied on macOS
 
 **Solution**:
+
 ```bash
 # Make script executable
 chmod +x ig_not_following_back.py
@@ -200,6 +210,7 @@ python3 ig_not_following_back.py /path/to/export
 ### Supported JSON Formats
 
 The script handles multiple Instagram export formats:
+
 - List of records with `string_list_data` arrays
 - Dictionary with `relationships_following`/`relationships_followers` keys
 - Direct `following`/`followers` keys
@@ -215,6 +226,7 @@ The script handles multiple Instagram export formats:
 ### Duplicate Handling
 
 When the same user appears in multiple files:
+
 - Keeps the **earliest** `followed_at` timestamp
 - Ensures each user appears only once in results
 
@@ -231,6 +243,7 @@ When the same user appears in multiple files:
 ## 🤝 Contributing
 
 Found a bug or have a suggestion? This is a standalone script, but feel free to:
+
 - Report issues with your Instagram export format
 - Suggest improvements for edge cases
 - Share your use case if something doesn't work
@@ -248,6 +261,7 @@ This script is provided as-is for personal use. Use responsibly and in accordanc
 ## 🎓 Learning Resources
 
 Want to understand how this works?
+
 - **JSON Parsing**: Uses `json` module for reading Instagram's data
 - **Data Structures**: Sets for O(1) membership testing, dictionaries for fast lookups
 - **File I/O**: Pathlib for modern path handling, csv module for output
@@ -257,4 +271,4 @@ Want to understand how this works?
 
 **Made with ❤️ by a Senior Python Engineer**
 
-*Remember: Be kind online. Just because someone doesn't follow you back doesn't mean you should unfollow them. Use this tool wisely!*
+_Remember: Be kind online. Just because someone doesn't follow you back doesn't mean you should unfollow them. Use this tool wisely!_

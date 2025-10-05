@@ -94,6 +94,7 @@ test_data/
 ```
 
 In this example:
+
 - You follow: alice_user, bob_smith, celebrity_star, brand_account (4 total)
 - Your followers: alice_user, bob_smith, charlie_brown (3 total)
 - Not following back: celebrity_star, brand_account (2 total)
@@ -111,6 +112,7 @@ python3 ../../ig_not_following_back.py ../../test_data
 ```
 
 Expected output:
+
 ```
 ✅ Total accounts you follow: 4
 ✅ Total followers: 3

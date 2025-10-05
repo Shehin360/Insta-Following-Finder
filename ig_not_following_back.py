@@ -92,8 +92,11 @@ def extract_username_from_href(href: str) -> Optional[str]:
     if not href:
         return None
     
-    # Match patterns like https://www.instagram.com/username/ or /username/
-    match = re.search(r'instagram\.com/([^/?\s]+)', href)
+    # Match patterns like:
+    # - https://www.instagram.com/username/
+    # - https://www.instagram.com/_u/username (newer export format)
+    # - /username/
+    match = re.search(r'instagram\.com/(?:_u/)?([^/?\s]+)', href)
     if match:
         return normalize_username(match.group(1))
     
@@ -125,11 +128,15 @@ def extract_user_from_record(record: dict) -> Optional[Tuple[str, str, Optional[
         profile_url = entry.get('href', '')
         timestamp = entry.get('timestamp')
         
-        # Try to get username from value field
+        # Try to get username from value field first
         if 'value' in entry and entry['value']:
             username = normalize_username(entry['value'])
         
-        # Fallback: extract from href if value is missing or invalid
+        # Check if parent record has 'title' field (common in newer exports)
+        if not username and 'title' in record and record['title']:
+            username = normalize_username(record['title'])
+        
+        # Fallback: extract from href if value/title is missing or invalid
         if not username and profile_url:
             username = extract_username_from_href(profile_url)
         
@@ -153,6 +160,8 @@ def extract_user_from_record(record: dict) -> Optional[Tuple[str, str, Optional[
         username = normalize_username(record['username'])
     elif 'value' in record:
         username = normalize_username(record['value'])
+    elif 'title' in record:
+        username = normalize_username(record['title'])
     
     if 'href' in record:
         profile_url = record['href']

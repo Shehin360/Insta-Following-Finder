@@ -3,18 +3,21 @@
 ## Run Instructions (macOS)
 
 ### 1. Verify Python Installation
+
 ```bash
 python3 --version
 # Should show Python 3.10 or higher
 ```
 
 ### 2. Make Script Executable (Optional)
+
 ```bash
 cd /Users/shehin/Work_Zone/Instagram-follower-finder
 chmod +x ig_not_following_back.py
 ```
 
 ### 3. Run the Script
+
 ```bash
 # Basic usage
 python3 ig_not_following_back.py /path/to/your/instagram_export
@@ -33,36 +36,42 @@ python3 ig_not_following_back.py ~/Downloads/instagram_export \
 After running the script, verify:
 
 ✅ **Script executed without errors**
-   - Check for the success message at the end
-   - Warnings about skipped records are OK (usually corrupted data)
+
+- Check for the success message at the end
+- Warnings about skipped records are OK (usually corrupted data)
 
 ✅ **Console output shows correct totals**
-   - Total following count matches your expectation
-   - Total followers count looks right
-   - Not-following-back count is reasonable
+
+- Total following count matches your expectation
+- Total followers count looks right
+- Not-following-back count is reasonable
 
 ✅ **CSV file created**
-   - File exists at specified location (default: `./not_following_back.csv`)
-   - File size is reasonable (not 0 bytes)
+
+- File exists at specified location (default: `./not_following_back.csv`)
+- File size is reasonable (not 0 bytes)
 
 ✅ **CSV opens correctly**
-   ```bash
-   # Test opening in Excel/Numbers
-   open not_following_back.csv
-   
-   # Or view in terminal
-   head -20 not_following_back.csv
-   ```
+
+```bash
+# Test opening in Excel/Numbers
+open not_following_back.csv
+
+# Or view in terminal
+head -20 not_following_back.csv
+```
 
 ✅ **Data looks correct**
-   - Usernames are valid Instagram handles
-   - Profile URLs are properly formatted
-   - Dates are in ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ)
-   - Sorted by oldest followed first
+
+- Usernames are valid Instagram handles
+- Profile URLs are properly formatted
+- Dates are in ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ)
+- Sorted by oldest followed first
 
 ✅ **No sensitive errors**
-   - If you see warnings, that's normal
-   - If you see errors about missing files, check your export path
+
+- If you see warnings, that's normal
+- If you see errors about missing files, check your export path
 
 ## Example Console Output
 
@@ -151,30 +160,35 @@ deleted_user_xyz,https://www.instagram.com/deleted_user_xyz/,
 ## Common Use Cases
 
 ### 1. Find accounts you followed years ago
+
 ```bash
 # The CSV is sorted by oldest first - check the top rows
 head -30 not_following_back.csv
 ```
 
 ### 2. Clean up celebrity/brand accounts
+
 ```bash
 # Look for verified accounts or brands in the list
 # These often don't follow back
 ```
 
 ### 3. Identify inactive accounts
+
 ```bash
 # Accounts with very old follow dates might be inactive
 # Consider manually checking if they're still active before unfollowing
 ```
 
 ### 4. Export for spreadsheet analysis
+
 ```bash
 # Open in Excel/Numbers/Google Sheets for filtering and sorting
 open not_following_back.csv
 ```
 
 ### 5. Compare over time
+
 ```bash
 # Run monthly and compare results
 python3 ig_not_following_back.py ~/Downloads/export_oct \
@@ -189,24 +203,28 @@ python3 ig_not_following_back.py ~/Downloads/export_nov \
 ## Tips & Best Practices
 
 ### 🎯 Before Unfollowing
+
 - **Check if the account is still active** - They might have deleted their account
 - **Consider mutual friends** - Are they friends with your friends?
 - **Think about context** - Is it a professional contact, family member, or potential connection?
 - **Be selective** - Not everyone needs to follow you back
 
 ### 📊 Analyzing Results
+
 - **Sort by date** - Oldest follows might be forgotten accounts
 - **Filter by name patterns** - Look for brands vs. personal accounts
 - **Check profile URLs** - Verify accounts still exist before unfollowing
 - **Use spreadsheet features** - Excel/Sheets have great filtering tools
 
 ### 🔄 Regular Maintenance
+
 - **Run monthly** - Keep your following list current
 - **Archive results** - Save CSVs to track changes over time
 - **Set goals** - Decide on a healthy following/followers ratio
 - **Be gradual** - Don't unfollow 100+ accounts at once (Instagram might flag it)
 
 ### ⚠️ Things to Remember
+
 - **Mutual follows take time** - If you just followed someone, wait a few days
 - **Private accounts** - They might not have seen your follow request
 - **Instagram limits** - Don't rapidly unfollow/follow (can trigger restrictions)
@@ -215,18 +233,21 @@ python3 ig_not_following_back.py ~/Downloads/export_nov \
 ## Troubleshooting Quick Fixes
 
 ### Script won't run
+
 ```bash
 # Try with full python3 path
 /usr/bin/python3 ig_not_following_back.py /path/to/export
 ```
 
 ### Can't find JSON files
+
 ```bash
 # List your export structure to verify
 find /path/to/export -name "*.json" -type f
 ```
 
 ### CSV won't open
+
 ```bash
 # Try viewing first few lines
 cat not_following_back.csv | head -20
@@ -236,6 +257,7 @@ python3 -c "import csv; print(len(list(csv.reader(open('not_following_back.csv')
 ```
 
 ### Need help
+
 ```bash
 # Show help message
 python3 ig_not_following_back.py --help
